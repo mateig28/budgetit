@@ -1,0 +1,8 @@
+# Normalizează line endings: LF în repo, checkout nativ pe fiecare OS.
+* text=auto
+
+# Fișiere binare
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary

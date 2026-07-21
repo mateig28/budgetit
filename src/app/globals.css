@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens (P0 — bază). Sistemul complet de design vine în P2.
+ * Dark mode e default. Tokens semantice expuse ca utilitare Tailwind:
+ * bg-bg, bg-surface, text-foreground, text-muted, border-border, text-accent...
+ */
+@theme {
+  --color-bg: #0b0e14;
+  --color-surface: #141924;
+  --color-surface-2: #1b2230;
+  --color-border: #232b3a;
+  --color-foreground: #e7ecf3;
+  --color-muted: #8a94a6;
+  --color-accent: #34e0a1;
+  --color-accent-strong: #10b981;
+  --color-accent-foreground: #05221a;
+  --color-danger: #f87171;
+  --color-warning: #fbbf24;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-bg);
+  /* previne bounce-ul alb pe iOS la overscroll */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Safe areas iOS (folosite cu viewport-fit=cover) ───────────────── */
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.pl-safe {
+  padding-left: env(safe-area-inset-left);
+}
+.pr-safe {
+  padding-right: env(safe-area-inset-right);
+}
+.min-h-screen-safe {
+  min-height: 100dvh;
 }

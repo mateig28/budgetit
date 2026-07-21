@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BudgetIt
 
-## Getting Started
+Aplicație de bugetare mobile-first (PWA) — conturi, tranzacții, bugete, forecast, multi-currency.
 
-First, run the development server:
+**Stack:** Next.js 15 (App Router, TypeScript strict) · Tailwind CSS v4 · Supabase (Postgres, Auth, RLS) · TanStack Query · Recharts · Vercel.
+
+Context complet în [`CLAUDE.md`](./CLAUDE.md) și planul pe faze în [`PLAN.md`](./PLAN.md).
+
+## Rulare locală
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.local.example .env.local   # completează valorile din Supabase
+npm run dev                         # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fără `.env.local` aplicația pornește oricum și afișează un ecran de setup.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variabile de mediu
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Vezi [`.env.local.example`](./.env.local.example). Necesare pentru auth:
 
-## Learn More
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (doar server-side)
 
-To learn more about Next.js, take a look at the following resources:
+## Structură
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/app            # rute (App Router)
+src/components      # componente (providers/, ui/, feature folders)
+src/lib            # business logic + env
+src/lib/supabase   # clients browser/server + middleware session
+supabase/migrations# SQL versionat (aditiv, aplicat manual)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripturi
 
-## Deploy on Vercel
+- `npm run dev` — server de dezvoltare (Turbopack)
+- `npm run build` — build de producție
+- `npm run start` — rulează build-ul
+- `npm run lint` — ESLint
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push pe `main` → deploy producție pe Vercel. Push pe branch → preview deploy.
+Variabilele de mediu se setează în Vercel → Project → Settings → Environment Variables.
